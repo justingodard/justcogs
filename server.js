@@ -42,6 +42,20 @@ const server = http.createServer((req, res) => {
         return;
     }
 
+    // Serve favicon
+    if (parsedUrl.pathname === '/favicon.png') {
+        fs.readFile(path.join(__dirname, 'favicon.png'), (err, data) => {
+            if (err) {
+                res.writeHead(404);
+                res.end('Not found');
+                return;
+            }
+            res.writeHead(200, { 'Content-Type': 'image/png' });
+            res.end(data);
+        });
+        return;
+    }
+
     // Serve data directory (for collection.json)
     if (parsedUrl.pathname.startsWith('/data/')) {
         const filePath = path.join(__dirname, parsedUrl.pathname);

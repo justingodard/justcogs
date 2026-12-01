@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Justcogs</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         (function () {
             var stored = localStorage.getItem('theme');
@@ -57,7 +62,7 @@
             --ring: 240 4.9% 83.9%;
         }
         * {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-kerning: normal;
             font-feature-settings: "kern" 1;
             text-rendering: optimizeLegibility;
@@ -85,6 +90,9 @@
             border-radius: var(--radius);
             box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
             transition: box-shadow 0.15s ease;
+            /* Staggered entrance; delay is capped so long lists don't drag */
+            animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(min(var(--i, 0), 12) * 40ms);
         }
         .release-card:hover {
             box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.08);
@@ -94,6 +102,20 @@
             height: auto;
             aspect-ratio: 1;
             object-fit: cover;
+            background: hsl(var(--accent));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .release-card img.loaded {
+            opacity: 1;
+        }
+        @keyframes card-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .release-card { animation: none; }
+            .release-card img { transition: none; }
         }
         .release-card > div {
             font-size: 0.9em;
@@ -527,8 +549,8 @@
                 const labelYearLine = label ? `${escapeHtml(label)} • ${yearDisplay}` : yearDisplay;
 
                 return `
-                    <div id="release-${releaseId}" data-release-id="${releaseId}" class="release-card">
-                        ${coverImage ? `<img src="${coverImage}" alt="${escapeHtml(artist)} - ${escapeHtml(title)}" />` : ''}
+                    <div id="release-${releaseId}" data-release-id="${releaseId}" class="release-card" style="--i:${index}">
+                        ${coverImage ? `<img src="${coverImage}" alt="${escapeHtml(artist)} - ${escapeHtml(title)}" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" />` : ''}
                         <div class="title">${escapeHtml(title)}</div>
                         <div class="artist"><span class="artist-link" data-artist="${escapeHtml(artist)}">${escapeHtml(artist)}</span></div>
                         <div class="year">${labelYearLine}</div>
