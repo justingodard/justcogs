@@ -73,7 +73,6 @@ async function main() {
         // Fetch folders
         console.log('Fetching collection folders...');
         const foldersData = await fetchJson(`${DISCOGS_API}/users/${USERNAME}/collection/folders`);
-        fs.writeFileSync(`${OUTPUT_DIR}/folders.json`, JSON.stringify(foldersData, null, 2));
         await delay(1200); // Rate limit: ~50 requests/min
 
         const folders = foldersData.folders || [];

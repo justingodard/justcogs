@@ -11,30 +11,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         (function () {
-            var stored = localStorage.getItem('theme');
-            if (stored === 'light' || stored === 'dark') {
-                document.documentElement.setAttribute('data-theme', stored);
-            }
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.setAttribute('data-theme', stored);
+                }
+            } catch (e) { /* storage unavailable: follow the device setting */ }
         })();
     </script>
     <!-- Icons: Phosphor Icons (MIT) https://phosphoricons.com, inlined -->
     <style>
         :root {
-            /* Dark is the default (matches justingodard.com); light via [data-theme="light"] */
-            --background: 0 0% 13.3%;
-            --foreground: 0 0% 98%;
-            --primary: 0 0% 98%;
-            --muted-foreground: 0 0% 68%;
-            --subtle: 0 0% 46%;
-            --accent: 0 0% 17.5%;
-            --border: 0 0% 28%;
-            --gutter: clamp(12px, 1.6vw, 28px);
-            --page: clamp(16px, 2.5vw, 40px);
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
-            --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        }
-        :root[data-theme="light"] {
+            /* Follows the device setting; [data-theme] (set by the toggle) overrides it */
+            color-scheme: light;
             --background: 0 0% 96%;
             --foreground: 0 0% 8%;
             --primary: 0 0% 8%;
@@ -42,6 +31,33 @@
             --subtle: 0 0% 58%;
             --accent: 0 0% 90%;
             --border: 0 0% 80%;
+            --gutter: clamp(12px, 1.6vw, 28px);
+            --page: clamp(16px, 2.5vw, 40px);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+            --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: dark;
+                --background: 0 0% 13.3%;   /* #222, matches justingodard.com */
+                --foreground: 0 0% 98%;
+                --primary: 0 0% 98%;
+                --muted-foreground: 0 0% 68%;
+                --subtle: 0 0% 46%;
+                --accent: 0 0% 17.5%;
+                --border: 0 0% 28%;
+            }
+        }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --background: 0 0% 13.3%;
+            --foreground: 0 0% 98%;
+            --primary: 0 0% 98%;
+            --muted-foreground: 0 0% 68%;
+            --subtle: 0 0% 46%;
+            --accent: 0 0% 17.5%;
+            --border: 0 0% 28%;
         }
         * {
             font-family: var(--font);
@@ -99,10 +115,14 @@
             outline-offset: 2px;
         }
         #theme-toggle svg, #lucky-link svg, #github-link svg { width: 20px; height: 20px; }
-        #theme-toggle .icon-moon { display: none; }
-        #theme-toggle .icon-sun { display: block; }
-        :root[data-theme="light"] #theme-toggle .icon-moon { display: block; }
-        :root[data-theme="light"] #theme-toggle .icon-sun { display: none; }
+        #theme-toggle .icon-moon { display: block; }
+        #theme-toggle .icon-sun { display: none; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) #theme-toggle .icon-moon { display: none; }
+            :root:not([data-theme="light"]) #theme-toggle .icon-sun { display: block; }
+        }
+        :root[data-theme="dark"] #theme-toggle .icon-moon { display: none; }
+        :root[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
         #lucky-link, #github-link {
             color: hsl(var(--muted-foreground));
             text-decoration: none;
@@ -803,10 +823,11 @@
             // Handle theme toggle
             const themeToggle = document.getElementById('theme-toggle');
             themeToggle.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const currentTheme = document.documentElement.getAttribute('data-theme') || (systemPrefersDark ? 'dark' : 'light');
                 const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', nextTheme);
-                localStorage.setItem('theme', nextTheme);
+                try { localStorage.setItem('theme', nextTheme); } catch (e) { /* storage unavailable; the choice just won't persist */ }
             });
 
             // Handle "Surprise me!" click
