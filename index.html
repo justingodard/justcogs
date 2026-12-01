@@ -260,7 +260,7 @@
             color: hsl(var(--foreground));
         }
         .meta .artist {
-            margin-top: 4px;
+            margin-top: 7px;            /* optically matches the label-to-rating gap (~14px baseline to cap) */
             font-size: 0.875rem;
             color: hsl(var(--muted-foreground));
             line-height: 1.25;
@@ -284,14 +284,14 @@
             line-height: 1.4;
             color: hsl(var(--subtle));
         }
-        .genre-link, .artist-link {
+        .genre-link, .artist-link, .label-link {
             color: inherit;
             text-underline-offset: 4px;
             text-decoration: none;
             cursor: pointer;
             transition: color 0.2s ease;
         }
-        .genre-link:hover, .artist-link:hover {
+        .genre-link:hover, .artist-link:hover, .label-link:hover {
             color: hsl(var(--foreground));
             text-decoration: underline;
         }
@@ -349,7 +349,7 @@
 
     <div id="hero">
         <div id="search-container">
-            <input type="text" id="search-input" placeholder="Search artist, album, genre" autocomplete="off" />
+            <input type="text" id="search-input" placeholder="Artist, album, label, genre" autocomplete="off" />
             <span id="clear-link"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></span>
         </div>
     </div>
@@ -381,6 +381,11 @@
         function escapeHtml(s) {
             const t = String(s);
             return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Discogs appends "(n)" to tell apart different artists/labels with the same name
+        function cleanName(name) {
+            return String(name || '').replace(/\s\(\d+\)$/, '').trim();
         }
 
         function generateStarRating(rating, releaseId) {
@@ -452,7 +457,8 @@
             const artist = (basicInfo.artists?.[0]?.name || '').toLowerCase();
             const title = (basicInfo.title || '').toLowerCase();
             const genres = getReleaseGenres(release).map((g) => g.toLowerCase());
-            return artist.includes(q) || title.includes(q) || genres.some((g) => g.includes(q));
+            const labels = (basicInfo.labels || []).map((l) => (l?.name || '').toLowerCase());
+            return artist.includes(q) || title.includes(q) || genres.some((g) => g.includes(q)) || labels.some((l) => l.includes(q));
         }
 
         async function applySearchFilter() {
@@ -522,17 +528,18 @@
             // Display releases in an editorial grid (spans/offsets are set in CSS by position)
             const releasesHTML = releases.map((release, index) => {
                 const basicInfo = release.basic_information || {};
-                const artist = basicInfo.artists?.[0]?.name || '';
+                const artist = cleanName(basicInfo.artists?.[0]?.name);
                 const title = basicInfo.title || '';
                 const year = basicInfo.year || '';
-                const label = basicInfo.labels?.[0]?.name || '';
+                const labelNames = [...new Set((basicInfo.labels || []).map((l) => cleanName(l?.name)).filter(Boolean))];
                 const coverImage = basicInfo.cover_image || basicInfo.thumb || '';
                 const releaseId = basicInfo.id;
                 const discogsUrl = releaseId ? `https://www.discogs.com/release/${releaseId}` : '';
                 const genres = getReleaseGenres(release);
                 const genreLinks = genres.map((g) => `<span class="genre-link" data-genre="${escapeHtml(g)}">${escapeHtml(g)}</span>`).join(', ');
                 
-                const labelYear = [label ? escapeHtml(label) : '', year && year > 0 ? escapeHtml(year) : ''].filter(Boolean).join(' · ');
+                const labelLinks = labelNames.map((n) => `<span class="label-link" data-label="${escapeHtml(n)}">${escapeHtml(n)}</span>`).join(', ');
+                const labelYear = [labelLinks, year && year > 0 ? escapeHtml(year) : ''].filter(Boolean).join(' · ');
 
                 // Alternate parallax speed/direction so neighbouring covers drift differently
                 const speed = PARALLAX_SPEEDS[index % PARALLAX_SPEEDS.length];
@@ -817,6 +824,21 @@
                     return;
                 }
                 
+                // Handle label link clicks
+                const labelLink = e.target.closest('.label-link');
+                if (labelLink) {
+                    e.preventDefault();
+                    const labelName = labelLink.getAttribute('data-label');
+                    if (labelName != null) {
+                        searchInput.value = labelName;
+                        searchQuery = labelName;
+                        updateClearVisibility();
+                        applySearchFilter();
+                        scrollToSearch();
+                    }
+                    return;
+                }
+
                 // Don't prevent default for other clicks (like album cover links)
             });
             
