@@ -17,217 +17,70 @@
             }
         })();
     </script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Icons: Phosphor Icons (MIT) https://phosphoricons.com, inlined -->
     <style>
         :root {
-            --background: 0 0% 100%;
-            --foreground: 240 10% 3.9%;
-            --card: 0 0% 100%;
-            --card-foreground: 240 10% 3.9%;
-            --primary: 240 5.9% 10%;
-            --muted-foreground: 240 3.8% 46.1%;
-            --accent: 240 4.8% 95.9%;
-            --accent-foreground: 240 5.9% 10%;
-            --border: 240 5.9% 90%;
-            --input: 240 5.9% 90%;
-            --ring: 240 5.9% 10%;
-            --radius: 0.5rem;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) {
-                --background: 240 10% 3.9%;
-                --foreground: 0 0% 98%;
-                --card: 240 10% 3.9%;
-                --card-foreground: 0 0% 98%;
-                --primary: 0 0% 98%;
-                --muted-foreground: 240 5% 64.9%;
-                --accent: 240 3.7% 15.9%;
-                --accent-foreground: 0 0% 98%;
-                --border: 240 3.7% 15.9%;
-                --input: 240 3.7% 15.9%;
-                --ring: 240 4.9% 83.9%;
-            }
-        }
-        :root[data-theme="dark"] {
-            --background: 240 10% 3.9%;
+            /* Dark is the default (matches justingodard.com); light via [data-theme="light"] */
+            --background: 0 0% 13.3%;
             --foreground: 0 0% 98%;
-            --card: 240 10% 3.9%;
-            --card-foreground: 0 0% 98%;
             --primary: 0 0% 98%;
-            --muted-foreground: 240 5% 64.9%;
-            --accent: 240 3.7% 15.9%;
-            --accent-foreground: 0 0% 98%;
-            --border: 240 3.7% 15.9%;
-            --input: 240 3.7% 15.9%;
-            --ring: 240 4.9% 83.9%;
+            --muted-foreground: 0 0% 68%;
+            --subtle: 0 0% 46%;
+            --accent: 0 0% 17.5%;
+            --border: 0 0% 28%;
+            --gutter: clamp(12px, 1.6vw, 28px);
+            --page: clamp(16px, 2.5vw, 40px);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+            --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        :root[data-theme="light"] {
+            --background: 0 0% 96%;
+            --foreground: 0 0% 8%;
+            --primary: 0 0% 8%;
+            --muted-foreground: 0 0% 38%;
+            --subtle: 0 0% 58%;
+            --accent: 0 0% 90%;
+            --border: 0 0% 80%;
         }
         * {
-            font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: var(--font);
             font-kerning: normal;
             font-feature-settings: "kern" 1;
             text-rendering: optimizeLegibility;
             box-sizing: border-box;
         }
         body {
-            margin: 24px;
+            margin: 0;
+            padding: 0 var(--page) 14vh;
             background: hsl(var(--background));
             color: hsl(var(--foreground));
+            -webkit-font-smoothing: antialiased;
         }
-        #releases-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .release-card {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 10px;
-            background: hsl(var(--card));
-            color: hsl(var(--card-foreground));
-            border: 1px solid hsl(var(--border));
-            border-radius: var(--radius);
-            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
-            transition: box-shadow 0.15s ease;
-            /* Staggered entrance; delay is capped so long lists don't drag */
-            animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: calc(min(var(--i, 0), 12) * 40ms);
-        }
-        .release-card:hover {
-            box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.08);
-        }
-        .release-card img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1;
-            object-fit: cover;
-            background: hsl(var(--accent));
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .release-card img.loaded {
-            opacity: 1;
-        }
-        @keyframes card-in {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: none; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .release-card { animation: none; }
-            .release-card img { transition: none; }
-        }
-        .release-card > div {
-            font-size: 0.9em;
-            line-height: 1.4;
-        }
-        .release-card .artist {
-            font-weight: 400;
-            font-size: 0.875rem;
-            color: hsl(var(--muted-foreground));
-            line-height: 1.2;
-            margin-bottom: 8px;
-        }
-        .release-card .title {
-            color: hsl(var(--card-foreground));
-            font-weight: 600;
-            font-size: 1rem;
-            line-height: 1.2;
-            margin-top: 8px;
-        }
-        .release-card .year {
-            color: hsl(var(--muted-foreground));
-            font-size: 0.75rem;
-        }
-        .release-card .genres {
-            font-size: 0.75rem;
-            margin-bottom: 16px;
-            margin-top: 8px;
-        }
-        .release-card [class^="rating-"] {
-            color: hsl(var(--muted-foreground));
-            font-size: 0.8em;
-            display: flex;
-            gap: 2px;
-        }
-        .star-icon {
-            width: 14px;
-            height: 14px;
-        }
-        .genre-link,
-        .artist-link {
-            color: hsl(var(--primary));
-            text-underline-offset: 4px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        .genre-link:hover,
-        .artist-link:hover {
-            text-decoration: underline;
-        }
-        #search-container {
-            position: relative;
-            margin-bottom: 20px;
-        }
-        #search-input {
-            height: 40px;
-            padding: 0 40px 0 12px;
-            font-size: 16px;
-            background: hsl(var(--background));
-            color: hsl(var(--foreground));
-            border: 1px solid hsl(var(--input));
-            border-radius: var(--radius);
-            width: 100%;
-            outline: none;
-            transition: box-shadow 0.15s ease, border-color 0.15s ease;
-        }
-        #search-input::placeholder {
-            color: hsl(var(--muted-foreground));
-        }
-        #search-input:focus-visible {
-            border-color: hsl(var(--ring));
-            box-shadow: 0 0 0 3px hsl(var(--ring) / 0.25);
-        }
-        #clear-link {
-            position: absolute;
-            right: 6px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 28px;
-            height: 28px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: hsl(var(--muted-foreground));
-            border-radius: calc(var(--radius) - 2px);
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        #clear-link:hover {
-            background: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
-        }
-        #clear-link svg {
-            width: 16px;
-            height: 16px;
-        }
+
+        /* ---------- Top bar ---------- */
         #header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 20px;
-            margin-bottom: 20px;
+            padding: 20px 0;
+            animation: fade-in 1s ease 0.5s both;
         }
-        #header-container h1 {
+        #site-title {
             margin: 0;
-            font-size: 2em;
-            font-weight: 600;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            line-height: 1;
+            cursor: pointer;
         }
-        #header-actions {
-            display: flex;
-            align-items: center;
-            gap: 4px;
+        #last-sync {
+            font-size: 0.8125rem;
+            color: hsl(var(--subtle));
+            letter-spacing: -0.005em;
         }
+        #header-right { display: flex; align-items: center; gap: 16px; }
+        #header-actions { display: flex; align-items: center; gap: 4px; }
         #theme-toggle {
             all: unset;
             box-sizing: border-box;
@@ -238,38 +91,19 @@
             justify-content: center;
             width: 36px;
             height: 36px;
-            border-radius: var(--radius);
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: color 0.2s ease;
         }
-        #theme-toggle:hover {
-            background: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+        #theme-toggle:hover, #lucky-link:hover, #github-link:hover { color: hsl(var(--foreground)); }
+        #theme-toggle:focus-visible, #lucky-link:focus-visible, #github-link:focus-visible {
+            outline: 1px solid hsl(var(--foreground));
+            outline-offset: 2px;
         }
-        #theme-toggle svg {
-            width: 20px;
-            height: 20px;
-        }
-        #theme-toggle .icon-sun {
-            display: none;
-        }
-        #theme-toggle .icon-moon {
-            display: block;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) #theme-toggle .icon-sun {
-                display: block;
-            }
-            :root:not([data-theme="light"]) #theme-toggle .icon-moon {
-                display: none;
-            }
-        }
-        :root[data-theme="dark"] #theme-toggle .icon-sun {
-            display: block;
-        }
-        :root[data-theme="dark"] #theme-toggle .icon-moon {
-            display: none;
-        }
-        #lucky-link {
+        #theme-toggle svg, #lucky-link svg, #github-link svg { width: 20px; height: 20px; }
+        #theme-toggle .icon-moon { display: none; }
+        #theme-toggle .icon-sun { display: block; }
+        :root[data-theme="light"] #theme-toggle .icon-moon { display: block; }
+        :root[data-theme="light"] #theme-toggle .icon-sun { display: none; }
+        #lucky-link, #github-link {
             color: hsl(var(--muted-foreground));
             text-decoration: none;
             cursor: pointer;
@@ -278,54 +112,189 @@
             justify-content: center;
             width: 36px;
             height: 36px;
-            border-radius: var(--radius);
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: color 0.2s ease;
         }
-        #lucky-link:hover {
+
+        /* ---------- Hero ---------- */
+        #hero { padding-top: clamp(40px, 9vw, 140px); }
+        #search-container {
+            position: relative;
+            animation: fade-in 1s ease 0.3s both;
+        }
+        #search-input {
+            width: 100%;
+            padding: 18px 48px 18px 0;
+            font-size: clamp(20px, 4vw, 56px);
+            font-weight: 400;
+            letter-spacing: -0.035em;
+            background: transparent;
+            color: hsl(var(--foreground));
+            border: 0;
+            border-bottom: 1px solid hsl(var(--border));
+            border-radius: 0;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        #search-input::placeholder { color: hsl(var(--subtle)); }
+        #search-input:focus { border-bottom-color: hsl(var(--foreground)); }
+        #clear-link {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: hsl(var(--muted-foreground));
+            transition: color 0.2s ease;
+        }
+        #clear-link:hover { color: hsl(var(--foreground)); }
+        #clear-link svg { width: 20px; height: 20px; }
+
+        /* ---------- Grid: 12 columns, uneven spans + vertical offsets ---------- */
+        /* min-height lets the search bar scroll to the top even when there are few results */
+        #collection { margin-top: clamp(48px, 8vw, 120px); min-height: 100vh; }
+        #releases-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: var(--gutter);
+            row-gap: clamp(40px, 6vw, 110px);
+            align-items: start;
+        }
+        .release {
+            grid-column: span 4;
+            transition: opacity 0.35s ease, filter 0.35s ease;
+            will-change: transform;     /* cards drift slightly while scrolling (parallax) */
+        }
+        /* Phones + tablets: 2 per row, alternating 7/5 */
+        .release:nth-child(4n+1) { grid-column: span 7; }
+        .release:nth-child(4n+2) { grid-column: span 5; margin-top: 14vw; }
+        .release:nth-child(4n+3) { grid-column: span 5; }
+        .release:nth-child(4n+4) { grid-column: span 7; margin-top: 9vw; }
+        /* Desktop: 3 per row, spans 5/4/3 shuffled per row */
+        @media (min-width: 1000px) {
+            .release:nth-child(9n+1) { grid-column: span 5; margin-top: 0; }
+            .release:nth-child(9n+2) { grid-column: span 4; margin-top: 9vw; }
+            .release:nth-child(9n+3) { grid-column: span 3; margin-top: 3vw; }
+            .release:nth-child(9n+4) { grid-column: span 3; margin-top: 0; }
+            .release:nth-child(9n+5) { grid-column: span 5; margin-top: 6vw; }
+            .release:nth-child(9n+6) { grid-column: span 4; margin-top: 11vw; }
+            .release:nth-child(9n+7) { grid-column: span 4; margin-top: 4vw; }
+            .release:nth-child(9n+8) { grid-column: span 3; margin-top: 9vw; }
+            .release:nth-child(9n+9) { grid-column: span 5; margin-top: 0; }
+        }
+        @media (hover: hover) {
+            #releases-grid:has(.release:hover) .release:not(:hover) {
+                opacity: 0.4;
+                filter: grayscale(1);
+            }
+        }
+
+        /* ---------- Cover: mask reveal + parallax ---------- */
+        .cover {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
             background: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            clip-path: inset(100% 0 0 0);
+            transition:
+                clip-path 1.1s var(--ease-io) var(--d, 0ms),
+                transform 0.5s var(--ease-out);
         }
-        #lucky-link svg {
-            width: 20px;
-            height: 20px;
+        .release.in .cover { clip-path: inset(0 0 0 0); }
+        .cover img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;        /* never crop the artwork; non-square covers get a slim bar */
+            opacity: 0;
+            transform: scale(1.25);     /* settles to 1 = full artwork, nothing cropped */
+            transition:
+                transform 1.6s var(--ease-out) var(--d, 0ms),
+                opacity 0.5s ease;
         }
-        @media (max-width: 1100px) {
-            body {
-                margin: 16px;
-            }
-            #releases-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 16px;
-            }
-            .release-card > div {
-                font-size: 0.88em;
-            }
-            .release-card .year,
-            .release-card [class^="rating-"] {
-                font-size: 0.76em;
-            }
-            .release-card .genres {
-                font-size: 0.76em;
-            }
+        .cover img.loaded { opacity: 1; }
+        .release.in .cover img { transform: scale(1); }
+        @media (hover: hover) {
+            .release.in:hover .cover { transform: translateY(-6px); }
         }
-        @media (max-width: 767px) {
-            body {
-                margin: 16px;
-            }
-            #releases-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 14px;
-            }
-            .release-card > div {
-                font-size: 0.85em;
-            }
-            .release-card .year,
-            .release-card [class^="rating-"] {
-                font-size: 0.75em;
-            }
-            .release-card .genres {
-                font-size: 0.75em;
-            }
+
+        /* ---------- Meta ---------- */
+        .meta {
+            padding-top: 14px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition:
+                opacity 0.9s ease calc(var(--d, 0ms) + 350ms),
+                transform 0.9s var(--ease-out) calc(var(--d, 0ms) + 350ms);
+        }
+        .release.in .meta { opacity: 1; transform: none; }
+        .meta .title {
+            font-size: clamp(15px, 1.25vw, 19px);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: hsl(var(--foreground));
+        }
+        .meta .artist {
+            margin-top: 4px;
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+            line-height: 1.25;
+        }
+        .meta .label {
+            margin-top: 2px;
+            font-size: 0.75rem;
+            color: hsl(var(--subtle));
+        }
+        .meta [class^="rating-"] {
+            display: flex;
+            gap: 2px;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: hsl(var(--subtle));
+        }
+        .star-icon { width: 12px; height: 12px; }
+        .meta .genres {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: hsl(var(--subtle));
+        }
+        .genre-link, .artist-link {
+            color: inherit;
+            text-underline-offset: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .genre-link:hover, .artist-link:hover {
+            color: hsl(var(--foreground));
+            text-decoration: underline;
+        }
+        .empty {
+            font-size: clamp(20px, 2.6vw, 34px);
+            letter-spacing: -0.03em;
+            color: hsl(var(--subtle));
+        }
+
+        @media (max-width: 599px) {
+            #last-sync { display: none; }
+        }
+
+        /* ---------- Intro keyframes ---------- */
+        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            #header-container, #search-container { animation: none; }
+            .cover { clip-path: none; transition: none; }
+            .cover img { transform: none; transition: opacity 0.3s ease; }
+            .release.in .cover img { transform: none; }
+            .release.in:hover .cover { transform: none; }
+            .meta { opacity: 1; transform: none; transition: none; }
         }
     </style>
 </head>
@@ -338,24 +307,33 @@
             </symbol>
         </defs>
     </svg>
-    
+
     <div id="header-container">
-        <h1 id="site-title" style="cursor:pointer;">Justcogs</h1>
-        <div id="header-actions">
-            <button id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
-                <i data-lucide="moon" class="icon-moon"></i>
-                <i data-lucide="sun" class="icon-sun"></i>
-            </button>
-            <a id="lucky-link" href="#" title="Surprise me!" aria-label="Surprise me!">
-                <i data-lucide="shuffle"></i>
-            </a>
+        <h1 id="site-title">Justcogs</h1>
+        <div id="header-right">
+            <div id="last-sync"></div>
+            <div id="header-actions">
+                <button id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+                    <svg class="icon-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
+                </button>
+                <a id="lucky-link" href="#" title="Surprise me!" aria-label="Surprise me!">
+                    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M237.66,178.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L212.69,192H200.94a72.12,72.12,0,0,1-58.59-30.15l-41.72-58.4A56.1,56.1,0,0,0,55.06,80H32a8,8,0,0,1,0-16H55.06a72.12,72.12,0,0,1,58.59,30.15l41.72,58.4A56.1,56.1,0,0,0,200.94,176h11.75l-10.35-10.34a8,8,0,0,1,11.32-11.32ZM143,107a8,8,0,0,0,11.16-1.86l1.2-1.67A56.1,56.1,0,0,1,200.94,80h11.75L202.34,90.34a8,8,0,0,0,11.32,11.32l24-24a8,8,0,0,0,0-11.32l-24-24a8,8,0,0,0-11.32,11.32L212.69,64H200.94a72.12,72.12,0,0,0-58.59,30.15l-1.2,1.67A8,8,0,0,0,143,107Zm-30,42a8,8,0,0,0-11.16,1.86l-1.2,1.67A56.1,56.1,0,0,1,55.06,176H32a8,8,0,0,0,0,16H55.06a72.12,72.12,0,0,0,58.59-30.15l1.2-1.67A8,8,0,0,0,113,149Z"/></svg>
+                </a>
+                <a id="github-link" href="https://github.com/justingodard/justcogs" target="_blank" rel="noopener noreferrer" title="View source on GitHub" aria-label="View source on GitHub">
+                    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+                </a>
+            </div>
         </div>
     </div>
-    <div id="last-sync" style="margin-bottom: 12px; font-size: 0.9em; color: hsl(var(--muted-foreground));"></div>
-    <div id="search-container">
-        <input type="text" id="search-input" placeholder="Search..." />
-        <span id="clear-link"><i data-lucide="x"></i></span>
+
+    <div id="hero">
+        <div id="search-container">
+            <input type="text" id="search-input" placeholder="Search artist, album, genre" autocomplete="off" />
+            <span id="clear-link"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></span>
+        </div>
     </div>
+
     <div id="collection"></div>
 
     <script>
@@ -517,21 +495,11 @@
             
             // Update last API sync timestamp with album count
             const albumCount = allReleases.length;
-            if (lastUpdated) {
-                const timestampText = formatTimestamp(lastUpdated);
-                if (timestampText) {
-                    lastSyncDiv.textContent = `${albumCount} album${albumCount !== 1 ? 's' : ''}. Last sync: ${timestampText}`;
-                } else {
-                    lastSyncDiv.textContent = `${albumCount} album${albumCount !== 1 ? 's' : ''}`;
-                }
-            } else {
-                lastSyncDiv.textContent = `${albumCount} album${albumCount !== 1 ? 's' : ''}`;
-            }
-            
-            // No header HTML needed (removed "Your Collection" line)
-            let headerHTML = '';
-            
-            // Display releases in a grid layout
+            const countText = `${albumCount} album${albumCount !== 1 ? 's' : ''}`;
+            const timestampText = lastUpdated ? formatTimestamp(lastUpdated) : null;
+            lastSyncDiv.textContent = timestampText ? `${countText} · Synced ${timestampText}` : countText;
+
+            // Display releases in an editorial grid (spans/offsets are set in CSS by position)
             const releasesHTML = releases.map((release, index) => {
                 const basicInfo = release.basic_information || {};
                 const artist = basicInfo.artists?.[0]?.name || '';
@@ -544,23 +512,30 @@
                 const genres = getReleaseGenres(release);
                 const genreLinks = genres.map((g) => `<span class="genre-link" data-genre="${escapeHtml(g)}">${escapeHtml(g)}</span>`).join(', ');
                 
-                // Format label • year line
-                const yearDisplay = year && year > 0 ? escapeHtml(year) : 'Unknown';
-                const labelYearLine = label ? `${escapeHtml(label)} • ${yearDisplay}` : yearDisplay;
+                const labelYear = [label ? escapeHtml(label) : '', year && year > 0 ? escapeHtml(year) : ''].filter(Boolean).join(' · ');
+
+                // Alternate parallax speed/direction so neighbouring covers drift differently
+                const speed = PARALLAX_SPEEDS[index % PARALLAX_SPEEDS.length];
 
                 return `
-                    <div id="release-${releaseId}" data-release-id="${releaseId}" class="release-card" style="--i:${index}">
-                        ${coverImage ? `<img src="${coverImage}" alt="${escapeHtml(artist)} - ${escapeHtml(title)}" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" />` : ''}
-                        <div class="title">${escapeHtml(title)}</div>
-                        <div class="artist"><span class="artist-link" data-artist="${escapeHtml(artist)}">${escapeHtml(artist)}</span></div>
-                        <div class="year">${labelYearLine}</div>
-                        <div class="rating-${releaseId}">-</div>
-                        ${genreLinks ? `<div class="genres">${genreLinks}</div>` : ''}
-                    </div>
+                    <article id="release-${releaseId}" data-release-id="${releaseId}" class="release">
+                        <div class="cover" data-speed="${speed}">
+                            ${coverImage ? `<img src="${coverImage}" alt="${escapeHtml(artist)} - ${escapeHtml(title)}" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" />` : ''}
+                        </div>
+                        <div class="meta">
+                            <div class="title">${escapeHtml(title)}</div>
+                            <div class="artist"><span class="artist-link" data-artist="${escapeHtml(artist)}">${escapeHtml(artist)}</span></div>
+                            ${labelYear ? `<div class="label">${labelYear}</div>` : ''}
+                            <div class="rating-${releaseId}">-</div>
+                            ${genreLinks ? `<div class="genres">${genreLinks}</div>` : ''}
+                        </div>
+                    </article>
                 `;
             }).join('');
 
-            collectionDiv.innerHTML = headerHTML + `<div id="releases-grid">${releasesHTML}</div>`;
+            collectionDiv.innerHTML = releases.length
+                ? `<div id="releases-grid">${releasesHTML}</div>`
+                : `<p class="empty">No records match &ldquo;${escapeHtml(searchQuery.trim())}&rdquo;.</p>`;
 
             // Display ratings from cached data
             releases.forEach((release) => {
@@ -578,6 +553,83 @@
                     }
                 }
             });
+
+            initMotion();
+        }
+
+        // ---------- Motion: reveal on scroll + parallax ----------
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const PARALLAX_SPEEDS = [0.03, -0.02, 0.035, -0.03, 0.02, -0.035];
+        const MAX_DRIFT = 18; // px; kept below the row gap so neighbouring rows never touch
+        let revealObserver = null;
+        let visibilityObserver = null;
+        let parallaxItems = [];
+
+        function updateParallax() {
+            if (reduceMotion) return;
+            const vh = window.innerHeight;
+            for (const item of parallaxItems) {
+                if (!item.visible) continue;
+                // Position without our own transform, so we don't feed back into the measurement
+                const rect = item.card.getBoundingClientRect();
+                const fromCenter = rect.top - item.y + rect.height / 2 - vh / 2;
+                item.y = Math.max(-MAX_DRIFT, Math.min(MAX_DRIFT, -fromCenter * item.speed));
+                item.card.style.transform = `translate3d(0, ${item.y.toFixed(1)}px, 0)`;
+            }
+        }
+
+        function initMotion() {
+            if (revealObserver) revealObserver.disconnect();
+            if (visibilityObserver) visibilityObserver.disconnect();
+            parallaxItems = [];
+
+            const cards = document.querySelectorAll('.release');
+
+            if (reduceMotion || !('IntersectionObserver' in window)) {
+                cards.forEach((c) => c.classList.add('in'));
+                return;
+            }
+
+            // Reveal: cards that enter together are staggered in DOM order
+            revealObserver = new IntersectionObserver((entries) => {
+                const entering = entries
+                    .filter((e) => e.isIntersecting)
+                    .sort((a, b) => (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
+                entering.forEach((entry, i) => {
+                    entry.target.style.setProperty('--d', `${Math.min(i, 8) * 90}ms`);
+                    entry.target.classList.add('in');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+            cards.forEach((c) => revealObserver.observe(c));
+
+            // Parallax: only track covers that are near the viewport
+            const map = new Map();
+            document.querySelectorAll('.release').forEach((card) => {
+                const cover = card.querySelector('.cover');
+                const item = { card, y: 0, speed: parseFloat(cover?.dataset.speed) || 0, visible: false };
+                parallaxItems.push(item);
+                map.set(card, item);
+            });
+            visibilityObserver = new IntersectionObserver((entries) => {
+                entries.forEach((e) => { const it = map.get(e.target); if (it) it.visible = e.isIntersecting; });
+                updateParallax();
+            }, { rootMargin: '20% 0px' });
+            map.forEach((_, card) => visibilityObserver.observe(card));
+        }
+
+        function scrollToElement(selector, offset = 0) {
+            const el = document.querySelector(selector);
+            if (!el) return;
+            window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: 'smooth' });
+        }
+
+        function scrollToSearch() {
+            scrollToElement('#search-container', -24);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         async function loadCachedCollection() {
@@ -671,7 +723,11 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+
+            // Parallax is driven by native scroll events
+            window.addEventListener('scroll', updateParallax, { passive: true });
+            window.addEventListener('resize', updateParallax);
+
             const searchInput = document.getElementById('search-input');
             const clearLink = document.getElementById('clear-link');
             const collectionDiv = document.getElementById('collection');
@@ -689,6 +745,11 @@
                 searchQuery = searchInput.value;
                 updateClearVisibility();
                 applySearchFilter();
+                // The wordmark is huge, so bring the search bar to the top and the results into view
+                if (searchQuery.trim()) {
+                    const top = document.getElementById('search-container').getBoundingClientRect().top;
+                    if (top > 120) scrollToSearch();
+                }
             });
             clearLink.addEventListener('click', () => {
                 searchInput.value = '';
@@ -703,7 +764,7 @@
                 searchQuery = '';
                 updateClearVisibility();
                 applySearchFilter();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                scrollToTop();
             });
             collectionDiv.addEventListener('click', (e) => {
                 // Handle genre link clicks
@@ -716,6 +777,7 @@
                         searchQuery = genre;
                         updateClearVisibility();
                         applySearchFilter();
+                        scrollToSearch();
                     }
                     return;
                 }
@@ -730,6 +792,7 @@
                         searchQuery = artist;
                         updateClearVisibility();
                         applySearchFilter();
+                        scrollToSearch();
                     }
                     return;
                 }
@@ -740,8 +803,7 @@
             // Handle theme toggle
             const themeToggle = document.getElementById('theme-toggle');
             themeToggle.addEventListener('click', () => {
-                const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const currentTheme = document.documentElement.getAttribute('data-theme') || (systemPrefersDark ? 'dark' : 'light');
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
                 const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', nextTheme);
                 localStorage.setItem('theme', nextTheme);
@@ -769,8 +831,8 @@
                     // Apply the search filter to show only this album
                     applySearchFilter();
                     
-                    // Scroll to top to see the result
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    // Bring the search bar (and the result) to the top of the screen
+                    scrollToSearch();
                 }
             });
             

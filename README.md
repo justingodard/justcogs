@@ -15,3 +15,9 @@ The goal of this project is to:
 - Experiment with lightweight data presentation patterns
 - Serve as a playground for small product and engineering iterations
 
+
+## License
+
+Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). You are welcome to fork it, learn from it and build on it for any noncommercial purpose; commercial use is not permitted.
+
+This license covers the code only. Album artwork and collection data come from Discogs and belong to their respective owners.
