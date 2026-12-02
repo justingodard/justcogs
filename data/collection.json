@@ -3,7 +3,7 @@
     "page": 1,
     "pages": 1,
     "per_page": 100,
-    "items": 96,
+    "items": 94,
     "urls": {}
   },
   "releases": [
@@ -645,6 +645,106 @@
       },
       "folder_id": 1,
       "community_rating": 4.77,
+      "lastfm_wiki": null
+    },
+    {
+      "id": 21827842,
+      "instance_id": 2210496217,
+      "date_added": "2026-12-01T11:06:00-08:00",
+      "rating": 0,
+      "basic_information": {
+        "id": 21827842,
+        "master_id": 114696,
+        "master_url": "https://api.discogs.com/masters/114696",
+        "resource_url": "https://api.discogs.com/releases/21827842",
+        "thumb": "https://i.discogs.com/DnA4WDl6g_3Bt4_aXdnOuTA8RJ9hWDYNSQbMN_eITO0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxODI3/ODQyLTE2NDMxNDA3/NjAtMTg2My5qcGVn.jpeg",
+        "cover_image": "https://i.discogs.com/aAreP6Qbi39tlV8n4XwWvH7eCLRpuAHNzEy4ace82Mg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxODI3/ODQyLTE2NDMxNDA3/NjAtMTg2My5qcGVn.jpeg",
+        "title": "Destination... Out!",
+        "year": 2022,
+        "formats": [
+          {
+            "name": "Vinyl",
+            "qty": "1",
+            "text": "180g",
+            "descriptions": [
+              "LP",
+              "Album",
+              "Reissue",
+              "Stereo"
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "name": "Blue Note",
+            "catno": "3876157",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "UMe",
+            "catno": "3876157",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 68029,
+            "resource_url": "https://api.discogs.com/labels/68029"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "84165",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "ST-84165",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "BST 84165",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "006002438761579",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          }
+        ],
+        "artists": [
+          {
+            "name": "Jackie McLean",
+            "anv": "",
+            "join": "",
+            "role": "",
+            "tracks": "",
+            "id": 122384,
+            "resource_url": "https://api.discogs.com/artists/122384"
+          }
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "styles": [
+          "Hard Bop",
+          "Post Bop"
+        ]
+      },
+      "folder_id": 1,
+      "community_rating": 4.65,
       "lastfm_wiki": null
     },
     {
@@ -1505,124 +1605,6 @@
       },
       "folder_id": 1,
       "community_rating": 4.16,
-      "lastfm_wiki": null
-    },
-    {
-      "id": 2676016,
-      "instance_id": 2160120614,
-      "date_added": "2026-07-01T12:20:13-07:00",
-      "rating": 0,
-      "basic_information": {
-        "id": 2676016,
-        "master_id": 34081,
-        "master_url": "https://api.discogs.com/masters/34081",
-        "resource_url": "https://api.discogs.com/releases/2676016",
-        "thumb": "https://i.discogs.com/EAUQDfobCNQzafbrCriFzHhkIlGOycgquqihWbLTINA/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NzYw/MTYtMTMxMzEwOTcz/OC5qcGVn.jpeg",
-        "cover_image": "https://i.discogs.com/V9N6eyp_kc4yBnFBlcUrj2JpjOKo2zFSVpaeB-Dse_s/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NzYw/MTYtMTMxMzEwOTcz/OC5qcGVn.jpeg",
-        "title": "Time Out",
-        "year": 1961,
-        "formats": [
-          {
-            "name": "Vinyl",
-            "qty": "1",
-            "descriptions": [
-              "LP",
-              "Album",
-              "Repress",
-              "Stereo"
-            ]
-          }
-        ],
-        "labels": [
-          {
-            "name": "Columbia",
-            "catno": "CS 8192",
-            "entity_type": "1",
-            "entity_type_name": "Label",
-            "id": 1866,
-            "resource_url": "https://api.discogs.com/labels/1866"
-          }
-        ],
-        "artists": [
-          {
-            "name": "The Dave Brubeck Quartet",
-            "anv": "",
-            "join": "",
-            "role": "",
-            "tracks": "",
-            "id": 251689,
-            "resource_url": "https://api.discogs.com/artists/251689"
-          }
-        ],
-        "genres": [
-          "Jazz"
-        ],
-        "styles": [
-          "Bop",
-          "Cool Jazz"
-        ]
-      },
-      "folder_id": 1,
-      "community_rating": 4.57,
-      "lastfm_wiki": null
-    },
-    {
-      "id": 385684,
-      "instance_id": 2196964864,
-      "date_added": "2026-10-23T04:59:57-07:00",
-      "rating": 0,
-      "basic_information": {
-        "id": 385684,
-        "master_id": 34081,
-        "master_url": "https://api.discogs.com/masters/34081",
-        "resource_url": "https://api.discogs.com/releases/385684",
-        "thumb": "https://i.discogs.com/DJCMRPiMwd27XWnSJZLycrM2Z8_jQAWlE2h1_pvHBlg/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTY4/NC0xMTA4ODYxMzkx/LmpwZw.jpeg",
-        "cover_image": "https://i.discogs.com/ezAB0FgIHbrcapfBQjOMKid_qvBmlX4dgttlVZyZZiM/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTY4/NC0xMTA4ODYxMzkx/LmpwZw.jpeg",
-        "title": "Time Out",
-        "year": 1967,
-        "formats": [
-          {
-            "name": "Vinyl",
-            "qty": "1",
-            "text": "Santa Maria Press",
-            "descriptions": [
-              "LP",
-              "Album",
-              "Reissue",
-              "Stereo"
-            ]
-          }
-        ],
-        "labels": [
-          {
-            "name": "Columbia",
-            "catno": "CS 8192",
-            "entity_type": "1",
-            "entity_type_name": "Label",
-            "id": 1866,
-            "resource_url": "https://api.discogs.com/labels/1866"
-          }
-        ],
-        "artists": [
-          {
-            "name": "The Dave Brubeck Quartet",
-            "anv": "",
-            "join": "",
-            "role": "",
-            "tracks": "",
-            "id": 251689,
-            "resource_url": "https://api.discogs.com/artists/251689"
-          }
-        ],
-        "genres": [
-          "Jazz"
-        ],
-        "styles": [
-          "Cool Jazz"
-        ]
-      },
-      "folder_id": 1,
-      "community_rating": 4.52,
       "lastfm_wiki": null
     },
     {
@@ -3752,63 +3734,6 @@
       },
       "folder_id": 1,
       "community_rating": 4.93,
-      "lastfm_wiki": null
-    },
-    {
-      "id": 7395,
-      "instance_id": 2044662168,
-      "date_added": "2025-07-25T17:28:02-07:00",
-      "rating": 0,
-      "basic_information": {
-        "id": 7395,
-        "master_id": 14212,
-        "master_url": "https://api.discogs.com/masters/14212",
-        "resource_url": "https://api.discogs.com/releases/7395",
-        "thumb": "https://i.discogs.com/TnRyNHPFDGuH0Br2C3R7rHQBMNsOC7s0Bufzr-PVHKo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczOTUt/MTMzMDc2ODQ4MS5q/cGVn.jpeg",
-        "cover_image": "https://i.discogs.com/u8FEmpDCzd4eDI3RKJ0ne16lgbtBjnAyUQNx_Or42cE/rs:fit/g:sm/q:90/h:536/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczOTUt/MTMzMDc2ODQ4MS5q/cGVn.jpeg",
-        "title": "Systemisch",
-        "year": 1994,
-        "formats": [
-          {
-            "name": "CD",
-            "qty": "1",
-            "descriptions": [
-              "Album"
-            ]
-          }
-        ],
-        "labels": [
-          {
-            "name": "Mille Plateaux",
-            "catno": "MP CD 9",
-            "entity_type": "1",
-            "entity_type_name": "Label",
-            "id": 270,
-            "resource_url": "https://api.discogs.com/labels/270"
-          }
-        ],
-        "artists": [
-          {
-            "name": "Oval",
-            "anv": "",
-            "join": "",
-            "role": "",
-            "tracks": "",
-            "id": 3548,
-            "resource_url": "https://api.discogs.com/artists/3548"
-          }
-        ],
-        "genres": [
-          "Electronic"
-        ],
-        "styles": [
-          "Experimental",
-          "Glitch",
-          "Ambient"
-        ]
-      },
-      "folder_id": 1,
-      "community_rating": 4.33,
       "lastfm_wiki": null
     },
     {
@@ -6317,5 +6242,5 @@
       "lastfm_wiki": null
     }
   ],
-  "lastUpdated": "2026-12-01T14:51:55.736Z"
+  "lastUpdated": "2026-12-02T20:34:29.343Z"
 }
