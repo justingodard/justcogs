@@ -206,6 +206,35 @@
             .release:nth-child(9n+8) { grid-column: span 3; margin-top: 9vw; }
             .release:nth-child(9n+9) { grid-column: span 5; margin-top: 0; }
         }
+        /* Wide: always 5 across on the 12-column grid: two large (span 3) + three small (span 2).
+           Rows cycle through all 10 arrangements before repeating (every 50 cards):
+              1. L S L S S   2. S L S S L
+              3. L S S L S   4. S S L S L
+              5. S L L S S   6. L S S S L
+              7. S S L L S   8. L L S S S
+              9. S S S L L  10. S L S L S */
+        @media (min-width: 1280px) {
+            .release:nth-child(n) { grid-column: span 2; }
+            .release:nth-child(50n+1), .release:nth-child(50n+3), .release:nth-child(50n+7), .release:nth-child(50n+10),
+            .release:nth-child(50n+11), .release:nth-child(50n+14), .release:nth-child(50n+18), .release:nth-child(50n+20),
+            .release:nth-child(50n+22), .release:nth-child(50n+23), .release:nth-child(50n+26), .release:nth-child(50n+30),
+            .release:nth-child(50n+33), .release:nth-child(50n+34), .release:nth-child(50n+36), .release:nth-child(50n+37),
+            .release:nth-child(50n+44), .release:nth-child(50n+45), .release:nth-child(50n+47), .release:nth-child(50n+49) { grid-column: span 3; }
+            .release:nth-child(7n+1) { margin-top: 0; }
+            .release:nth-child(7n+2) { margin-top: 4vw; }
+            .release:nth-child(7n+3) { margin-top: 1.5vw; }
+            .release:nth-child(7n+4) { margin-top: 5vw; }
+            .release:nth-child(7n+5) { margin-top: 0.5vw; }
+            .release:nth-child(7n+6) { margin-top: 3vw; }
+            .release:nth-child(7n+7) { margin-top: 2vw; }
+            /* keep narrow cards tidy */
+            .meta .genres {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                overflow: hidden;
+            }
+        }
         @media (hover: hover) {
             #releases-grid:has(.release:hover) .release:not(:hover) {
                 opacity: 0.4;
