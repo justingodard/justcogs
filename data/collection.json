@@ -5846,8 +5846,8 @@
         "master_id": 85178,
         "master_url": "https://api.discogs.com/masters/85178",
         "resource_url": "https://api.discogs.com/releases/38650320",
-        "thumb": "https://i.discogs.com/VSg_Rs0MqcAL7cfUOMsG79ehONYsB9PxQQM4OFaELo4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjUw/MzIwLTE3OTE1Mzk4/MTktMjAwNS5qcGVn.jpeg",
-        "cover_image": "https://i.discogs.com/57w6UIbNsZmOH5hoSiHDjbBvJpdEwjgUK70uw4idl-Q/rs:fit/g:sm/q:90/h:253/w:250/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjUw/MzIwLTE3OTE1Mzk4/MTktMjAwNS5qcGVn.jpeg",
+        "thumb": "https://i.discogs.com/Q0Ip1kD8cq1UDEO9-I9pLxvE14JuiRMfTCsYp6UN9s4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjUw/MzIwLTE3OTYyODU0/NzMtNDcyNy5qcGVn.jpeg",
+        "cover_image": "https://i.discogs.com/2P5V_nMfj5EHswsCHBJWugTRmYhnj6chPilMgAUwG8k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NjUw/MzIwLTE3OTYyODU0/NzMtNDcyNy5qcGVn.jpeg",
         "title": "Getz / Gilberto",
         "year": 2026,
         "formats": [
@@ -6112,7 +6112,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.64,
+      "community_rating": 4.63,
       "lastfm_wiki": null
     },
     {
@@ -6242,5 +6242,5 @@
       "lastfm_wiki": null
     }
   ],
-  "lastUpdated": "2026-12-02T20:34:29.343Z"
+  "lastUpdated": "2026-12-04T00:10:05.035Z"
 }
