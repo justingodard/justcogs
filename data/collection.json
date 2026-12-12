@@ -644,7 +644,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.79,
+      "community_rating": 4.8,
       "lastfm_wiki": null
     },
     {
@@ -5919,7 +5919,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.76,
+      "community_rating": 4.74,
       "lastfm_wiki": null
     },
     {
@@ -6112,7 +6112,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.63,
+      "community_rating": 4.64,
       "lastfm_wiki": null
     },
     {
@@ -6242,5 +6242,5 @@
       "lastfm_wiki": null
     }
   ],
-  "lastUpdated": "2026-12-11T14:02:35.460Z"
+  "lastUpdated": "2026-12-12T14:00:12.246Z"
 }
