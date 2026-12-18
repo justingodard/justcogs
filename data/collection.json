@@ -1348,7 +1348,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.19,
+      "community_rating": 4.2,
       "lastfm_wiki": null
     },
     {
@@ -2042,7 +2042,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 3.94,
+      "community_rating": 3.96,
       "lastfm_wiki": null
     },
     {
@@ -3130,11 +3130,12 @@
         "thumb": "https://i.discogs.com/hTZp3HC3dEWQvQcJru4-M4uV1_p6aI816h3Ihj63TOw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg1ODU5/NzYtMTQ2NDU1NzIx/Mi0zNjQyLmpwZWc.jpeg",
         "cover_image": "https://i.discogs.com/dP-R2oVgHq2PVdYk7AV5Llnj9WgSyX0ZXdiULYM0Yx4/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg1ODU5/NzYtMTQ2NDU1NzIx/Mi0zNjQyLmpwZWc.jpeg",
         "title": "Natty Dread",
-        "year": 1975,
+        "year": 1974,
         "formats": [
           {
             "name": "Vinyl",
             "qty": "1",
+            "text": "Sterling, EMI Pressing",
             "descriptions": [
               "LP",
               "Album"
@@ -6112,7 +6113,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.64,
+      "community_rating": 4.63,
       "lastfm_wiki": null
     },
     {
@@ -6242,5 +6243,5 @@
       "lastfm_wiki": null
     }
   ],
-  "lastUpdated": "2026-12-17T04:59:57.396Z"
+  "lastUpdated": "2026-12-18T11:17:04.671Z"
 }
