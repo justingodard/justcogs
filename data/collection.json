@@ -3,7 +3,7 @@
     "page": 1,
     "pages": 1,
     "per_page": 100,
-    "items": 94,
+    "items": 95,
     "urls": {}
   },
   "releases": [
@@ -86,7 +86,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.61,
+      "community_rating": 4.6,
       "lastfm_wiki": null
     },
     {
@@ -348,7 +348,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 3.94,
+      "community_rating": 3.95,
       "lastfm_wiki": null
     },
     {
@@ -853,6 +853,114 @@
       },
       "folder_id": 1,
       "community_rating": 4.69,
+      "lastfm_wiki": null
+    },
+    {
+      "id": 21306799,
+      "instance_id": 2221303871,
+      "date_added": "2026-12-29T15:38:13-08:00",
+      "rating": 0,
+      "basic_information": {
+        "id": 21306799,
+        "master_id": 1152720,
+        "master_url": "https://api.discogs.com/masters/1152720",
+        "resource_url": "https://api.discogs.com/releases/21306799",
+        "thumb": "https://i.discogs.com/1c2AeeFxGRXt3-Cevlq_BUxjRx2kjW_4ZYlg776l73M/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMzA2/Nzk5LTE2NzI3Nzg4/NTgtNDMwMS5wbmc.jpeg",
+        "cover_image": "https://i.discogs.com/0lIyUXaINdITqfln3oou6kqdh80kCJ5TJl_pX6MbSxI/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMzA2/Nzk5LTE2NzI3Nzg4/NTgtNDMwMS5wbmc.jpeg",
+        "title": "Introducing Kenny Cox And The Contemporary Jazz Quintet",
+        "year": 2021,
+        "formats": [
+          {
+            "name": "Vinyl",
+            "qty": "1",
+            "text": "180 Gram",
+            "descriptions": [
+              "LP",
+              "Album",
+              "Reissue",
+              "Stereo"
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "name": "Blue Note",
+            "catno": "3829360",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "UMe",
+            "catno": "3829360",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 68029,
+            "resource_url": "https://api.discogs.com/labels/68029"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "84302",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "BST 84302",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          },
+          {
+            "name": "UMe",
+            "catno": "00602438293605",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 68029,
+            "resource_url": "https://api.discogs.com/labels/68029"
+          },
+          {
+            "name": "Blue Note",
+            "catno": "00602438293605",
+            "entity_type": "1",
+            "entity_type_name": "Label",
+            "id": 281,
+            "resource_url": "https://api.discogs.com/labels/281"
+          }
+        ],
+        "artists": [
+          {
+            "name": "Kenny Cox",
+            "anv": "",
+            "join": "And",
+            "role": "",
+            "tracks": "",
+            "id": 327654,
+            "resource_url": "https://api.discogs.com/artists/327654"
+          },
+          {
+            "name": "The Contemporary Jazz Quintet (2)",
+            "anv": "",
+            "join": "",
+            "role": "",
+            "tracks": "",
+            "id": 1057550,
+            "resource_url": "https://api.discogs.com/artists/1057550"
+          }
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "styles": [
+          "Post Bop"
+        ]
+      },
+      "folder_id": 1,
+      "community_rating": 4.43,
       "lastfm_wiki": null
     },
     {
@@ -4311,7 +4419,7 @@
         ]
       },
       "folder_id": 1,
-      "community_rating": 4.53,
+      "community_rating": 4.52,
       "lastfm_wiki": null
     },
     {
@@ -6243,5 +6351,5 @@
       "lastfm_wiki": null
     }
   ],
-  "lastUpdated": "2026-12-29T06:18:19.034Z"
+  "lastUpdated": "2026-12-30T05:24:46.944Z"
 }
